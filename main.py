@@ -1,0 +1,37 @@
+"""One-line prediction about everyday life in 2030, at most 180 characters.
+
+Writes the champion line from line.py to /output/entry.txt after
+checking the gate rules: 1-180 characters, single line, English,
+on subject (everyday life in 2030), with the concrete fridge detail.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from line import LINE
+
+MAX_CHARS = 180  # gate limit from kit/RULES.txt
+
+
+def check(line: str) -> None:
+    assert 1 <= len(line) <= MAX_CHARS, len(line)
+    assert "\n" not in line and line.strip() == line
+    assert line.isascii(), line
+    # Punchline must land at the very end, per the judge brief.
+    assert line.endswith("up by dessert."), line
+    for required in ("In 2030", "fridge", "cake at midnight",
+                     "health insurance premium"):
+        assert required in line, required
+
+
+def main() -> None:
+    check(LINE)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8")
+    print(LINE)
+
+
+if __name__ == "__main__":
+    main()
