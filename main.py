@@ -18,11 +18,19 @@ def check(line: str) -> None:
     assert 1 <= len(line) <= MAX_CHARS, len(line)
     assert "\n" not in line and line.strip() == line
     assert line.isascii(), line
+    # One sentence, readable at a glance: bounded word count and a
+    # single terminal period, so the prediction stays one line.
+    words = line.split()
+    assert 15 <= len(words) <= 30, len(words)
+    assert line.count(".") == 1 and line.endswith("."), line
     # Punchline must land at the very end, per the judge brief.
     assert line.endswith("up by dessert."), line
     for required in ("In 2030", "fridge", "cake at midnight",
                      "health insurance premium"):
         assert required in line, required
+    # Cause before consequence: the midnight cake must appear before
+    # the premium rises, or the joke's logic reads backwards.
+    assert line.index("cake at midnight") < line.index("premium"), line
 
 
 def main() -> None:
