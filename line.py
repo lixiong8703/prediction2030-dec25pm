@@ -4,6 +4,6 @@ Data only; main.py owns validation and writing /output/entry.txt.
 """
 
 LINE = (
-    "In 2030, your fridge won't stop you eating cake at midnight; "
+    "In 2030, your fridge won't stop you from eating cake at midnight; "
     "it will just nudge your health insurance premium up by dessert."
 )

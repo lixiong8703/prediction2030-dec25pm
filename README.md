@@ -6,8 +6,8 @@
 
 Entry for [make.fun](https://make.fun/c/u-bryanphan-funniest-one-line-world-prediction-for-183889e0).
 
-In 2030, your fridge won't stop you eating cake at midnight; it will just nudge your health insurance premium up by dessert.
+In 2030, your fridge won't stop you from eating cake at midnight; it will just nudge your health insurance premium up by dessert.
 
-124 characters, one line.
+129 characters, one line.
 
 Run: `python3 -P -s main.py` writes the line to `/output/entry.txt`.
